@@ -12,6 +12,11 @@
 5. Futtassuk le a teszteket és javítsuk ki a kódot
 
 6. Keressük meg az .exe-t, mert az a kész termékünk
+(Itt meg lehet kérdezni, hogy az exe-vel akkor mi lesz? Nem fejlesztő sapkában vagyunk, hanem a terméket kell odaadni.)
+
+## A projekt verziókezelése
+
+### Repository a Github-on
 
 7. Hozzunk létre a Github-on repository-t valami idevágó névvel, pl.: __IT-Automation__
 
@@ -25,6 +30,11 @@
 
         <img src="res/git_setup.png" alt="git_setup" style="width:70%;"/>
 
+### A repository klónozása
+
+> Akit zavar a UI, használhatja a Git Bash-t is. 
+> A Powershell vagy a sima CMD azért nem szerencsés, mert az authentikációnál nem mindig partnerek.
+
 8. Klónozzuk le az újonnan létrehozott repository-nkat a laborgépre a Git GUI segítségével
 
     1. Először is szerezzük meg a megfelelő url-t, a **<>Code** fülön megnyomva a zöld _Code_ gombot a lenyíló menüben ki tudjuk másolni a vágólapra az url-t.
@@ -37,12 +47,37 @@
 
     3. A `Source Location`-nek állítsuk be az imént kimásolt url-t. A `Target Location`-nek pedig a `C:\Work\IT-Automation`-t. Majd kattintsunk a `Clone`-ra.
 
+9. Másoljuk bele a megjavított projektet az imént létrehozott `IT-Automation` mappába
+
+10. `stage`-eljük a változtatásokat, majd `commit`-oljuk valami értelmes üzenetettel, majd `push`-oljuk a `remote/main` branch-re.
 
 
-> Akit zavar a UI, használhatja a Git Bash-t is. 
-> A Powershell vagy a sima CMD azért nem szerencsés, mert az authentikációnál nem mindig partnerek.
+## Github authentication
 
-Másoljuk bele a projektet és push-soljuk
-(Itt meg lehet kérdezni, hogy az exe-vel akkor mi lesz? Nem fejlesztő sapkában vagyunk, hanem a terméket kell odaadni.)
+A Github meglehetősen komolyan veszi az autentikációt, így előfordulhat, hogy nem fogja hagyni a `push`-t. 
+
+Ebben az esetben a `Git Bash`, illetve a `Git GUI` megjelenít egy ablakot, ahová be tudjuk írni a felhasználónevünket és a jelszavunkat. 
+
+Ez azonban nem fog működni. A jelszó helyett ugyanis egy `Personal Access Token`-re van szükségünk, amit ezen a linken lehet generáltatni https://github.com/settings/tokens.
+
+<img src="res/github_pac.png" alt="git_setup" style="width:80%;"/>
+
+> El lehet is lehet ide navigálni a jobb felső sarokban lévő avatarunkra kattintva, majd itt a `Settings`-et kiválasztva a megjelenő oldal bal sávjának alján a `<> Developer settings`-re kattintva. 
+
+1. Válasszuk ki itt a `Generate new token` feliratú gombot
+
+2. A megjelenő oldalon adjunk valami "nevet" a tokenünknek és állítsuk be a `scope`-ot, hogy minden `repo` műveletet végre lehessen vele hajtani.
+
+<img src="res/github_new_pac.png" alt="git_setup" style="width:80%;"/>
+
+3. Az oldal alján pedig kattintsunk a zöld `Generate token` gombra.
+
+4. Megjelenő oldalon másoljuk ki a generált tokent egy biztos helyre (pl egy .txt-be), mert később már nem tudjuk elolvasni.
+
+<img src="res/github_save_pac.png" alt="git_setup" style="width:80%;"/>
+
+Most már meg tudjuk adni jelszó helyett a tokenünket.
+
+## Github actions használata
 
 Hozzunk létre egy Actions workflow-t a main-en, ami push esetén lefordítja az alkalmazást, lefuttatja teszteket, és csinál belőle egy product-ot.
