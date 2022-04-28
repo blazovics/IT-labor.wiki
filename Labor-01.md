@@ -311,6 +311,17 @@ namespace UltimateApp.Test
         dotnet-version: 3.1.x
 ```
 
+Még mindig nem az igazi, mivel a teszteléshez Debug build kell, mi viszont Release build-et gyártunk, illetve a Test step-nél nem kérünk fordítást. 
+
+47. Módosítsuk a teszt paramétereit az alábbira: `--no-build`-ről `--no-restore`-ra.
+
+```yml
+    - name: Test
+      run: dotnet test --no-restore --verbosity normal
+```
+
+Most már lefut a teszt, csak `Release` nem generálódik, mivel ilyen `tag`-gel már létezik release. Ezt a későbbiekben fogjuk megoldani.
+
 44. Adjunk hozzá további teszteseteket, amik egyenként letesztelik a többi műveletet is.
 
 5. Futtassuk le a teszteket és javítsuk ki a kódot.
