@@ -5,14 +5,9 @@
 
 2. Fordítsuk, majd futtassuk a projektet. Próbálgassuk, hogy van-e benne hiba.
 
-3. Adjunk hozzá egy teszt projektet. TODO 
+6. Keressük meg az .exe-t, mert az a kész termékünk.
 
-4. Adjunk hozzá egy új tesztesetet. TODO
-
-5. Futtassuk le a teszteket és javítsuk ki a kódot
-
-6. Keressük meg az .exe-t, mert az a kész termékünk
-(Itt meg lehet kérdezni, hogy az exe-vel akkor mi lesz? Nem fejlesztő sapkában vagyunk, hanem a terméket kell odaadni.)
+> A Visual Studio-ban a projekt-en jobb klikkelve a menüben ki tudjuk választani a `Open Folder in File Explorer` elemet.
 
 ## A projekt verziókezelése
 
@@ -80,4 +75,13 @@ Most már meg tudjuk adni jelszó helyett a tokenünket.
 
 ## Github actions használata
 
-Hozzunk létre egy Actions workflow-t a main-en, ami push esetén lefordítja az alkalmazást, lefuttatja teszteket, és csinál belőle egy product-ot.
+Hozzunk létre egy Actions workflow-t a main-en, ami push esetén lefordítja az alkalmazást és csinál belőle egy product-ot.
+
+## 
+
+3. Adjunk hozzá egy teszt projektet. TODO 
+
+4. Adjunk hozzá egy új tesztesetet. TODO
+
+5. Futtassuk le a teszteket és javítsuk ki a kódot
+
