@@ -3,11 +3,11 @@
 ## Ismerkedés a példa-projekttel
 1. Töltsük le a projektet és nyissuk meg a Visual Studio 2022 segítségével.
 
-2. Fordítsuk, majd futtassuk a projektet. Próbálgassuk, hogy van-e benne hiba.
+2. Fordítsuk le, majd futtassuk a projektet. Próbálgassuk, hogy van-e benne hiba.
 
 6. Keressük meg az .exe-t, mert az a kész termékünk.
 
-> A Visual Studio-ban a projekt-en jobb klikkelve a menüben ki tudjuk választani a `Open Folder in File Explorer` elemet.
+> A Visual Studio-ban a `projekt`-en jobb klikkelve a menüben ki tudjuk választani a `Open Folder in File Explorer` elemet. Ez megmutatja, hogy hol van a projektünk.
 
 ## A projekt verziókezelése
 
@@ -44,14 +44,25 @@
 
 9. Másoljuk bele a megjavított projektet az imént létrehozott `IT-Automation` mappába
 
-10. `stage`-eljük a változtatásokat, majd `commit`-oljuk valami értelmes üzenetettel, majd `push`-oljuk a `remote/main` branch-re.
+> A Visual Studio-ban a `projekt`-en jobb klikkelve a menüben ki tudjuk választani a `Open Folder in File Explorer` elemet. Ez megmutatja, hogy hol van a projektünk.
 
+10. `stage`-eljük a változtatásokat
+
+    <img src="res/git_gui_stage.png" alt="git_setup" style="width:50%;"/>
+
+11. Ezután `commit`-oljuk valami értelmes üzenetettel.
+
+    <img src="res/git_gui_commit.png" alt="git_setup" style="width:50%;"/>
+
+12.  Majd `push`-oljuk a `remote/master` branch-re. A Mind a kétszer kattintsunk a `Push` gombra.
+
+13. A felugró ablakban adjuk meg a Github felhasználónevünket majd a `Personal Access Token`-ünket jelszó helyett.
 
 ## Github authentication
 
-A Github meglehetősen komolyan veszi az autentikációt, így előfordulhat, hogy nem fogja hagyni a `push`-t. 
+A Github meglehetősen komolyan veszi az autentikációt, így előfordulhat, hogy nem fogja hagyni a `push`-t.
 
-Ebben az esetben a `Git Bash`, illetve a `Git GUI` megjelenít egy ablakot, ahová be tudjuk írni a felhasználónevünket és a jelszavunkat. 
+Ebben az esetben a `Git Bash`, illetve a `Git GUI` megjelenít egy ablakot, ahová be tudjuk írni a felhasználónevünket és a jelszavunkat.
 
 Ez azonban nem fog működni. A jelszó helyett ugyanis egy `Personal Access Token`-re van szükségünk, amit ezen a linken lehet generáltatni https://github.com/settings/tokens.
 
