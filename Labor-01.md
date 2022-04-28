@@ -232,7 +232,7 @@ Továbbá még kell egy token, amivel elérjük majd a github repository-nkat. E
   with:
     tag: "1.0"
     token: ${{ secrets.GITHUB_TOKEN }}
-    artifacts: "./UltimateApp/bin/Release/netcoreapp3.0/UltimateApp" 
+    artifacts: "./UltimateApp/bin/Release/netcoreapp3.1/UltimateApp" 
 ```
 
 36. Mentsük el a módosítást és nézzük meg, hogy mi lesz az eredménye, hiszen le fog futni, mert `push` történt.
@@ -266,11 +266,52 @@ A kódunk attól, hogy Continous Delivery megoldással automatizáltan le tudjuk
 
 A hibákat elsősorban tesztek írásával és a tesztlefedettség maximalizálásával tudjuk kiküszöbölni.
 
-26. Térjünk vissza a Visual Studio-hoz és adjunk hozzá a meglévő `Solution`-ünkhöz (`Add to Solution` opció) egy `MSTest Test Project` teszt projektet `UltimateAppTest` névvel.
+40. Térjünk vissza a Visual Studio-hoz és adjunk hozzá a meglévő `Solution`-ünkhöz (`Add to Solution` opció) egy `MSTest Test Project` teszt projektet `UltimateAppTest` névvel.
+
+27. .NET frameworknek válasszuk a `.NET Core 3.1`-t
 
 
+5. Nevezzük át a létrehozott `UnitTest1.cs`-ben a `namespace`-t `UltimateApp.Test`-re, illetve a tesztelő osztálynak is adhatunk valami értelmes nevet.
 
-4. Adjunk hozzá egy új tesztesetet. TODO
+4. Állítsunk be egy referenciát az `UltimateAppTest` projektről az `UltimateApp`-ra. Jobbklikk a teszt projekten > `Add project reference` segítségével.
 
-5. Futtassuk le a teszteket és javítsuk ki a kódot
+4. Végül adjunk hozzá egy új tesztesetet, ami leteszteli az összeadás műveletét. 
+
+```c#
+namespace UltimateApp.Test
+{
+    [TestClass]
+    public class CalculatorTest
+    {
+        [TestMethod]
+        public void TestMethod1()
+        {
+        }
+
+        [TestMethod]
+        public void AddTest()
+        {
+            int? retVal = Calculator.calculate(2, 3, Operation.Add);
+            Assert.AreEqual(5, retVal);
+        }
+    }
+}
+```
+
+44. `stage`-eljük, majd `commit`-oljuk a változtatásokat
+
+45. Mivel a repository tartalmát az `actions` megváltozatta, így `push` előtt `fetch`-eljük a `repository`-t, majd `merge`-eljük az `origin\main` branch tartalmát a `main` branch-be.
+
+46. Valamiért nem futnak le a tesztjeink. Ez azért van, mert `5.0.x` .NET framework van beállítva a workflow fájlban. Módosítsuk `3.1.x`-re 
+
+```yml
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v2
+      with:
+        dotnet-version: 3.1.x
+```
+
+44. Adjunk hozzá további teszteseteket, amik egyenként letesztelik a többi műveletet is.
+
+5. Futtassuk le a teszteket és javítsuk ki a kódot.
 
