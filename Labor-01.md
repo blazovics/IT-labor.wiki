@@ -1,7 +1,7 @@
 # Labor 1
 
 ## Ismerkedés a példa-projekttel
-1. Töltsük le a projektet és nyissuk meg a Visual Studio 2022 segítségével.
+1. Töltsük le a projektet <a href=res/UltimateApp.zip>innen</a> és nyissuk meg a Visual Studio 2022 segítségével.
 
 2. Fordítsuk le, majd futtassuk a projektet. Próbálgassuk, hogy van-e benne hiba.
 
