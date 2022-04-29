@@ -48,7 +48,7 @@ Klónozzuk le az újonnan létrehozott repository-nkat a laborgépre a Git GUI s
 
 > Erre azért van szükség mert korábban minden _fő_ szálat a git-en master-nak hívnak. Ez is jött létre lokálisan a repository-hoz. Ezt a névkonvenciót ugyanakkor a git szeretné megváltoztatni, így a Github előre menekült és az ott létrehozott fő szálat már `main`-nek hívják. Viszont az a probléma, hogy csak akkor fogjuk tudni kényelmesen feltölteni a lokális fő szálat a távoli fő szálba, ha mindkettőt ugyanúgy hívják. Mivel a Githubon már létrehoztuk a main szálat létre kell hozni egy lokális branch-et is amit main-nek hívnak.
 
-17. Másoljuk bele a megjavított projektet az imént létrehozott `IT-Automation` mappába
+17. Másoljuk bele a megjavított projektet az imént létrehozott `IT-Automation` mappába. Annak a mappának a __tartalmát__ másoljuk át, ahol az `UptimateApp` projekt, illetve az `.sln` fájl van.
 
 > A Visual Studio-ban a `projekt`-en jobb klikkelve a menüben ki tudjuk választani a `Open Folder in File Explorer` elemet. Ez megmutatja, hogy hol van a projektünk.
 
