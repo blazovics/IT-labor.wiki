@@ -60,7 +60,7 @@ Klónozzuk le az újonnan létrehozott repository-nkat a laborgépre a Git GUI s
 
     <img src="res/git_gui_commit.png" alt="git_setup" style="width:50%;"/>
 
-12.  Majd `push`-oljuk a `remote/master` branch-re. A Mind a kétszer kattintsunk a `Push` gombra.
+12.  Majd `push`-oljuk a `remote/main` branch-re. A Mind a kétszer kattintsunk a `Push` gombra.
 
 15. A felugró ablakban adjuk meg a Github felhasználónevünket majd a `Personal Access Token`-ünket jelszó helyett.
 
