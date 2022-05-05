@@ -13,7 +13,7 @@ Settings > Branches > Branch Protection Rules szekcióhoz és kattintsunk az `Ad
 
 <img src="res/github_branch_protection_rule.png" alt="git_setup" style="width:70%;"/>
 
-A `Branch protection rule` panelen először is adjuk meg, hogy melyik branch-et szeretnénk megvédeni (a `main`-t) és jelöljük be a képen is látható 3 felső checkbox-ot.
+2. A `Branch protection rule` panelen először is adjuk meg, hogy melyik branch-et szeretnénk megvédeni (a `main`-t) és jelöljük be a képen is látható 3 felső checkbox-ot.
 
 <img src="res/github_branch_protection_rule_main.png" alt="git_setup" style="width:70%;"/>
 
@@ -21,16 +21,16 @@ A `Branch protection rule` panelen először is adjuk meg, hogy melyik branch-et
 
 Két lehetőségünk van, hogy a `dev` branch-et létrehozzuk: klónozzuk és a lokális gépen módosítjuk, vagy a GitHub felületén készítjük el.
 
-### klónozással
-3. Klónozzuk le a korábban létrehozott repository-nkat. 
+### A - klónozással
+1. Klónozzuk le a korábban létrehozott repository-nkat. 
 
-4. Váltsunk át `main` branch-re. Ebből fogunk leágazni.
+2. Váltsunk át `main` branch-re. Ebből fogunk leágazni.
 
-2. Készítsünk egy új branch-et `dev` névvel, amin a fejlesztés fog történni. Ehhez a Git Gui-n válasszuk ki a `Branch`-menüpont `Create` elemét. Felugró ablakban adjuk meg az új branch nevét: `dev`. Majd kattintsunk a `Create` gombra. Ezután `push`-oljuk föl a változtatásunkat
+5. Készítsünk egy új branch-et `dev` névvel, amin a fejlesztés fog történni. Ehhez a Git Gui-n válasszuk ki a `Branch`-menüpont `Create` elemét. Felugró ablakban adjuk meg az új branch nevét: `dev`. Majd kattintsunk a `Create` gombra. Ezután `push`-oljuk föl a változtatásunkat
 
-### GitHub felületen
+### B - GitHub felületen
 
-2. A `Code` fülön nyissuk le a `main` branch menüjét és ott hozzuk létre az új branch-et. Ehhez a keresőmezőbe írjuk be a `dev` nevet, majd kattintsunk rá a `Create branch: dev from 'main'` feliratra.
+1. A `Code` fülön nyissuk le a `main` branch menüjét és ott hozzuk létre az új branch-et. Ehhez a keresőmezőbe írjuk be a `dev` nevet, majd kattintsunk rá a `Create branch: dev from 'main'` feliratra.
 
 <img src="res/github_dev_branch.png" alt="git_setup" style="width:40%;"/>
 
@@ -38,7 +38,7 @@ Ha minden jól ment, akkor a GitHub webes felületén is látjuk már a `dev` br
 
 ## új workflow
 
-2. Nevezzük át a `dotnet.yml` workflow-t `dev-dotnet.yml`-re. Ezt a fájl editálása nézetben egyszerűen megtehetjük.
+1. Nevezzük át a `dotnet.yml` workflow-t `dev-dotnet.yml`-re. Ezt a fájl editálása nézetben egyszerűen megtehetjük.
 
 > Erre azért van szükség, mivel ezek a fájlok is verziókezelve vannak, így egy merge-nél conflict-hoz vezet, ha branch-enként eltérő a tartalmuk.
 
@@ -52,9 +52,9 @@ on:
     branches: [ dev ]
 ```
 
-### teszt report létrehozása
+## teszt report létrehozása
 
-3 Adjunk hozzá egy teszt reporter-t, hogy ne kelljen a workflow logjában kotorászni. Ez egy szép összesítést készít az lefuttatott tesztek alapján.
+3. Adjunk hozzá egy teszt reporter-t, hogy ne kelljen a workflow logjában kotorászni. Ez egy szép összesítést készít az lefuttatott tesztek alapján.
 
 ```yml
 - name: Publish Test
@@ -67,7 +67,7 @@ on:
 
 Ez jónak tűnik, de van egy problémája, ami a workflow alapviselkedéséből fakad: Csak akkor fut le, ha az előző lépés azaz ha a tesztelés sikeres volt. De nekünk pont nem ez kell.
 
-2. Adjuk hozzá az alábbi kulcsszót ```if: always()``` és értéket. 
+4. Adjuk hozzá az alábbi kulcsszót ```if: always()``` és értéket. 
 
 Ezzel lehet elérni, hogy minden esetben, ha elindítják ez a workflow-t, akkor ez a `step` lefusson.
 
@@ -81,11 +81,11 @@ Ezzel lehet elérni, hogy minden esetben, ha elindítják ez a workflow-t, akkor
     reporter: dotnet-trx
 ```
 
-2. Futtassuk le a workflow-t.
+5. Futtassuk le a workflow-t.
 
 Hibát kapunk, mert a 'TestResults' mappa, amire hivatkozunk a `path`-nál nem létezik, ugyanis a `dotnet test` parancsnak meg kell mondani, ha report-ot szeretnénk csináltatni.
 
-3. Egészítsük ki a `dotnet test` parancsot a következő paraméterekkel `--logger trx --results-directory "TestResults"`
+6. Egészítsük ki a `dotnet test` parancsot a következő paraméterekkel `--logger trx --results-directory "TestResults"`
 
 ```yml
 - name: Test
@@ -96,7 +96,7 @@ Most már generálódik report, amit az `Actions` fülön belül tudunk megnézn
 
 <img src="res/github_workflow_test_summary.png" alt="git_setup" style="width:70%;"/>
 
-### Code coverage vizsgálata 
+## Code coverage vizsgálata 
 
 A tesztek lefutása nem sokat jelent. Azt is fontos tudnunk, hogy mekkora részét fedik le a kódunknak
 
@@ -106,11 +106,11 @@ Külön előnye, hogy teljes mértékben kompatibilis a GitHub-bal.
 
 Hogy meg tudjuk vizsgálni a teszt lefedettséget, ki kell egészítenünk a teszt projektünk-et a coverlet NuGet package-dzsel (https://github.com/coverlet-coverage/coverlet/blob/master/Documentation/MSBuildIntegration.md)
 
-#### Package hozzáadása a Visual Studio-ban
+### A - Package hozzáadása a Visual Studio-ban
 
-3. `fetch`-eljük a `dev` branch-et, mivel a workflow fájlt már párszor módosítottuk.
+1. `fetch`-eljük a `dev` branch-et, mivel a workflow fájlt már párszor módosítottuk.
 
-3. `merge`-eljük a távoli `dev` branch-et a lokális `dev` branch-be.
+2. `merge`-eljük a távoli `dev` branch-et a lokális `dev` branch-be.
 
 4. Nyissuk meg a projektet a Visual Studio-val és jelöljük ki a __Test Project__-et.
 
@@ -122,11 +122,11 @@ Hogy meg tudjuk vizsgálni a teszt lefedettséget, ki kell egészítenünk a tes
 
 6. Build-eljük le, különben a git nem veszi észre...
 
-### Package hozzáadása GitHub-on
+### B - Package hozzáadása GitHub-on
 
 1. A forráskód nézetben keressük ki a __Test Project__ `csproj` projektfájlját
 
-1. Egészítsük ki az alábbi kódrészlettel az `<ItemGroup>` tag-et.
+2. Egészítsük ki az alábbi kódrészlettel az `<ItemGroup>` tag-et.
 
 ```xml
     <PackageReference Include="coverlet.msbuild" Version="3.1.2">
@@ -135,9 +135,9 @@ Hogy meg tudjuk vizsgálni a teszt lefedettséget, ki kell egészítenünk a tes
     </PackageReference>
 ```
 
-#### Teszteljük a teszt lefedettség mérést
+## Teszteljük a teszt lefedettség mérést
 
-Egészítsük ki a teszt-et, hogy legyen code coverage reportunk a `coverlet` segítségével
+Egészítsük ki a `dev_dotnet.yml`-ben teszt-et, hogy legyen code coverage reportunk a `coverlet` segítségével
 
 1. Adjuk hozzá a következő paramétereket a `dotnet test` parancshoz:  `/p:CollectCoverage=true /p:CoverletOutputFormat=opencover`
 
@@ -146,7 +146,7 @@ Egészítsük ki a teszt-et, hogy legyen code coverage reportunk a `coverlet` se
   run: dotnet test --no-restore --verbosity normal --logger trx --results-directory "TestResults" /p:CollectCoverage=true /p:CoverletOutputFormat=opencover
 ```
 
-2. Adjuk hozzá a tesztelés után a `codecov` integrációs lépést
+2. Adjuk hozzá a workflow-nkhoz a tesztelés után a `codecov` integrációs lépést
 
 ```yml
 - uses: codecov/codecov-action@v2
@@ -157,23 +157,91 @@ Egészítsük ki a teszt-et, hogy legyen code coverage reportunk a `coverlet` se
     verbose: true
 ```
 
-3. Probáljuk ki, hogy mit csinál a workflow. Sikeres futás esetén nézzük meg https://about.codecov.io/ weboldalon, hogy mi lett az eredmény. Ehhez elősz
+3. Probáljuk ki, hogy mit csinál a workflow. Sikeres futás esetén nézzük meg https://about.codecov.io/ weboldalon, hogy mi lett az eredmény. Ehhez először jelentkezzünk be a GitHub felhasználónkkal, majd megfelelő (elvileg egyetlen) repository-t kiválasztva, a `Commits` fülön a megfelelő `commit`-ot kiválasztva láthatjuk az elemzés eredményét.
 
-Issue ha nem ok build
+## Issue létrehozása
 
-.github/ultimate_issue_template.md issue template
+Ha nem fut le minden teszt, akkor hozzunk létre egy Issue-t
 
+Ehhez ezt az action-t fogjuk használni: https://github.com/JasonEtco/create-an-issue
+
+1. Hozzunk létre először is egy új fájlt a repository-nk `.github/` mappáján belül `ultimate_issue_template.md` néven. Ehhez a GitHub webes felületén használjuk egyszerűen az `Add file` > `Create new file` funkciót. 
+
+Ez a fájl lesz a sablon az issue-nkhoz.
+
+2. Másoljuk be az alábbi tartalmat. 
+
+```md
+---
+title: Test failed
+assignees: [github userneved]
+labels: bug
+---
+One or more test failed on dev by {{ payload.sender.login }}'s commit.
+{{ date | date('dddd, MMMM Do') }}
+```
+3. A `[github userneved]` helyére írd be a saját GitHub felhasználód nevét!
+
+4. Egészítsük ki a `dev_dotnet.yml`-t az alábbi lépéssel. Szigorúan a `dotnet test` után!
+
+```yml
+- name: Create an Issue
+  if: failure()
+  uses: JasonEtco/create-an-issue@v2
+  env:
+    GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  with:
+    filename: .github/ultimate_issue_template.md 
+```
+
+Figyeljük meg, hogy ez a lépés csak `failure` esetén fut le.
+
+5. Próbáljuk ki, hogy működik-e. Rontsuk el valahogy a tesztünket.
+
+## A Release generálás 
+
+Az előző labor végén azért romlott el a Release generálás, mert a `tag`, ami a verziószámot adta nem változott. Ezt elegánsan megfelelő verziószám menedzsmenttel lehetne megoldani. Itt egy "fapadosabb", de a célnak megfelelő megoldást fogunk használni.
+
+1. Menjünk át a `main` branch-re és módosítsuk az ott lévő `dotnet.yml`-t.
+
+2. Módosítsuk a `Create Release` nevű step-ben a `tag`-et az alábbira
+
+```yml
+tag: 1.1.${{github.run_number}}
+```
+
+Ez hozzá fogja fűzni a verzióhoz azt a számot, ahányszor lefutott a `main` branch-re ez a workflow. 
+
+Mivel a módosítás is egy `push` volt, így meg is nézhetjük az eredményt `Code` fülön.
+
+## Pull Request generálása
+
+Ha a `dev` branch-en minden szépen lefutott, akkor jó lenne, ha ezek a változások átmennének a `main`-re és létrejöhetne egy Release. 
+
+Ehhez `pull request`-et fogunk használni, ami akkor fog létrejönni, ha az összes teszt sikeresen lefutott.
+
+1. Mielőtt nekilátnánk állítsuk be a `Workflow permissions`-ben, hogy `pull request`-et is létre tudjon hozni. Ehhez a repository `Settings` tab-ját kiválasztva, a jobb oldalon nyissuk le az `Actions` elemet és válasszuk ki a `General opciót` majd pipáljuk be az `Allow GitHub Actions to create and approve pull requests` checkbox-ot.
 
 <img src="res/github_workflow_permissions_pull.png" alt="git_setup" style="width:70%;"/>
 
-Ne felejtsük el elmenteni.
+2. Ne felejtsük el elmenteni.
 
-2. Most futtassuk le ismét a workflow-t a `dev` branch-en.
+3. Egészítsük ki a `dev` branch-en a `dev_dotnet.yml` workflow-t az alábbi lépéssel
+
+```yml
+- name: Pull request
+  uses: repo-sync/pull-request@v2
+  with:
+    destination_branch: "main"
+    github_token: ${{ secrets.GITHUB_TOKEN }}
+```
+
+4. Futtassuk le ismét a workflow-t a `dev` branch-en.
 
 Látható, hogy létrejött egy új `Pull request` a repository-ban. A neki megfelelő fület megnyitva, a részleteit is láthatjuk. 
 
 A Codecov integrációnak köszönhetően, a tesztlefedettségi analízist is megkapjuk. Illetve, a tesztekek futási eredményeit is meg tudjuk nézni.
 
-3. Ha mindent jónak találunk, kattintsuk a `Merge pull request` gombra.
+5. Ha mindent jónak találunk, kattintsuk a `Merge pull request` gombra.
 
 A commit után menjünk át a `Code` fülre és nézzük meg, hogy legenerálódott a legújabb __Release__.
