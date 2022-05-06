@@ -1,6 +1,6 @@
 # Labor 2
 
-Folytassuk onnan, ahol a legutóbbi laboron félbehagytuk.
+Folytassuk onnan, ahol a legutóbbi laboron félbehagytuk. A projektet <a href=res/UltimateApp2.zip>innen</a> letölthetjük, ha nem lenne meg. 
 
 Nem igazán jó, hogy a `main` branch-re dolgozunk, mert a félkész kódnak nem ott a helye. 
 
