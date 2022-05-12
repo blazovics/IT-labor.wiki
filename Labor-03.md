@@ -1,6 +1,6 @@
 # Labor 3
 
-### Készítette Inotay Krisztián
+### Készítette: Inotay Krisztián
 
 ## Bevezetés
 
