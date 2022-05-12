@@ -1,10 +1,10 @@
-# Labor 2
+### Készítette: Inotay Krisztián
 
 Az alábbi repository egy előre beállított SpringBoot alkalmazást tartalmaz. Célja, hogy segítségével bemutatható legyen CI/CD pipeline-ok építése a GitLab-ben.
 
 ## Bevezetés
 
-Az [előző labor](labor-03.md) során elkészítettünk egy GitLab projektet, melyhez hozzárendeltünk egy saját GitLab runner példányt, valamint készítettünk egy próba futtatást is, hogy ismerkedjünk a felülettel.
+Az [előző labor](Labor-03.md) során elkészítettünk egy GitLab projektet, melyhez hozzárendeltünk egy saját GitLab runner példányt, valamint készítettünk egy próba futtatást is, hogy ismerkedjünk a felülettel.
 
 Ez az alkalom három részre tagolható:
 - elindítjuk ismét a GitLab-runnert
