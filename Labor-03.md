@@ -1,10 +1,8 @@
-# Labor 3
-
 ### Készítette: Inotay Krisztián
 
 ## Bevezetés
 
-Az Üzemeltetés tantárgy DevOps témájú laborjai során egy nagyon egyszerű ```CI/CD pipeline```-t fogunk elkészíteni. A laborok során regisztrálunk egy ```GitLab``` fiókot, ahol a feladatot ténylegesen el fogjuk végezni. Rendelkezésre bocsátunk egy nagyon egyszerű ```Spring boot``` alkalmazást, amely köré a pipeline-t fogjuk megépíteni. Azonban ennek a pipeline-nek valahol futnia is kell, emiatt a GitLab projekt létrehozása utána elindítunk egy ún. ```GitLab-Runner``` -t a laborgépen, amely végre fogja hajtani az utasításokat, amelyeket a pipeline egyes lépései "kiadnak". Mindezt ```Docker``` segítségével, ```konténerekkel``` tesszük.
+Az elkövetkező két labor során egy nagyon egyszerű ```CI/CD pipeline```-t fogunk elkészíteni. A laborok során regisztrálunk egy ```GitLab``` fiókot, ahol a feladatot ténylegesen el fogjuk végezni. Rendelkezésre bocsátunk egy nagyon egyszerű ```Spring boot``` alkalmazást, amely köré a pipeline-t fogjuk megépíteni. Azonban ennek a pipeline-nek valahol futnia is kell, emiatt a GitLab projekt létrehozása utána elindítunk egy ún. ```GitLab-Runner``` -t a laborgépen, amely végre fogja hajtani az utasításokat, amelyeket a pipeline egyes lépései "kiadnak". Mindezt ```Docker``` segítségével, ```konténerekkel``` tesszük.
 
 A példa pipeline tartalmazni fogja az alkalmazás lefordítását, unit és integrációs tesztelését, konténerizálását (Docker image-et készítünk belőle), végül pedig a "kitelepítését" a saját laborgépre, mindezt teljesen automatizáltan és folyamatba szervezve.
 
@@ -14,7 +12,7 @@ Minden szükséges utasítást és leírást ebben a dokumentumban találsz.
 Az ehhez hasonló formátumú szekciókban magyarázatokat találsz. A feladat végrehajtásához nem szükségesek, viszont olyan információkat kapsz, amik segítik a megértést.
 >>>
 
-## Első labor alkalom
+## Első rész
 
 ### Docker ellenőrzése a laborgépen
 Első lépésben nyiss egy ```PowerShell```-t, és add ki az alábbi utasítást benne:
