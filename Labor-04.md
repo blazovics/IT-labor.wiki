@@ -4,7 +4,7 @@ Az alábbi repository egy előre beállított SpringBoot alkalmazást tartalmaz.
 
 ## Bevezetés
 
-Az [előző labor](https://github.com/blazovics/IT-labor/wiki/Labor-03.md) során elkészítettünk egy GitLab projektet, melyhez hozzárendeltünk egy saját GitLab runner példányt, valamint készítettünk egy próba futtatást is, hogy ismerkedjünk a felülettel.
+Az [előző labor](Labor-03) során elkészítettünk egy GitLab projektet, melyhez hozzárendeltünk egy saját GitLab runner példányt, valamint készítettünk egy próba futtatást is, hogy ismerkedjünk a felülettel.
 
 Ez az alkalom három részre tagolható:
 - elindítjuk ismét a GitLab-runnert
